@@ -1,0 +1,34 @@
+===== Inicio da demonstracao =====
+Member("Ana") criado
+Member("Bruno") criado
+Nome valido de Ana? sim
+Project("Sistema academico") criado
+Task("Modelar classes") criada
+Task("Implementar build CMake") criada
+ChecklistItem("Criar atributos privados") criado
+ChecklistItem("Criar getters const") criado
+ChecklistItem("Escrever CMakeLists.txt") criado
+
+===== Relatorio dentro do bloco =====
+Projeto #101 - Sistema academico
+Membros agregados: 2
+Tarefas compostas: 2
+Horas totais: 6
+Progresso medio: 100.0%
+  - Member #1 - Ana | tarefas concluidas: 1
+  - Member #2 - Bruno | tarefas concluidas: 1
+  - Task #1 - Modelar classes | horas: 4 | progresso: 100.0% | status: finalizada
+  - Task #2 - Implementar build CMake | horas: 2 | progresso: 100.0% | status: finalizada
+===== Saindo do bloco do projeto =====
+~Project("Sistema academico") destruido
+~Task("Modelar classes") destruida
+~ChecklistItem("Criar atributos privados") destruido
+~ChecklistItem("Criar getters const") destruido
+~Task("Implementar build CMake") destruida
+~ChecklistItem("Escrever CMakeLists.txt") destruido
+===== Fora do bloco do projeto =====
+Agregado ainda existe: Member #1 - Ana | tarefas concluidas: 1
+Agregado ainda existe: Member #2 - Bruno | tarefas concluidas: 1
+===== Fim da demonstracao =====
+~Member("Bruno") destruido
+~Member("Ana") destruido
