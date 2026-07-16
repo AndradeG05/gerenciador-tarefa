@@ -3,6 +3,7 @@
 
 #include "checklist_item.hpp"
 
+#include <cstddef>
 #include <memory>
 #include <string>
 #include <vector>
@@ -17,7 +18,7 @@ private:
 
 public:
     Task(int id, std::string title, int estimated_hours);
-    ~Task();
+    virtual ~Task();
 
     int get_id() const;
     const std::string& get_title() const;
@@ -30,7 +31,9 @@ public:
     double calculate_progress() const;
     bool can_finish() const;
     void finish();
-    std::string format_summary() const;
+
+    virtual double calculate_priority() const = 0;
+    virtual std::string format_summary() const;
 };
 
 #endif
