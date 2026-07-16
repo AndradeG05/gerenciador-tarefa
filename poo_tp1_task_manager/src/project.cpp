@@ -1,5 +1,7 @@
 #include "project.hpp"
 
+#include "task_utils.hpp"
+
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -31,16 +33,20 @@ std::size_t Project::get_member_count() const {
     return members_.size();
 }
 
-void Project::add_task(int id, std::string title, int estimated_hours) {
-    if (title.empty()) {
+void Project::add_task(std::unique_ptr<Task> task) {
+    if (task == nullptr) {
+        throw std::invalid_argument("Tarefa invalida: ponteiro nulo.");
+    }
+
+    if (task->get_title().empty()) {
         throw std::invalid_argument("Tarefa invalida: titulo vazio.");
     }
 
-    if (estimated_hours < 0) {
+    if (task->get_estimated_hours() < 0) {
         throw std::invalid_argument("Tarefa invalida: horas estimadas negativas.");
     }
 
-    tasks_.push_back(std::make_unique<Task>(id, std::move(title), estimated_hours));
+    tasks_.push_back(std::move(task));
 }
 
 void Project::add_member(const std::shared_ptr<Member>& member) {
@@ -65,6 +71,10 @@ const Task& Project::get_task(std::size_t index) const {
     }
 
     return *tasks_.at(index);
+}
+
+const Task* Project::find_most_urgent_task() const {
+    return find_highest_priority(tasks_);
 }
 
 int Project::calculate_total_hours() const {
@@ -103,6 +113,13 @@ std::string Project::format_report() const {
 
     for (const auto& task : tasks_) {
         output << "  - " << task->format_summary() << '\n';
+    }
+
+    const Task* most_urgent = find_most_urgent_task();
+    if (most_urgent != nullptr) {
+        output << "Tarefa mais prioritaria: " << most_urgent->get_title()
+               << " (" << std::fixed << std::setprecision(1)
+               << most_urgent->calculate_priority() << ")\n";
     }
 
     return output.str();
