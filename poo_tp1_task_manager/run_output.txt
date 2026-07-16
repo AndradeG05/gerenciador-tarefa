@@ -1,34 +1,83 @@
-===== Inicio da demonstracao =====
+===== Gerenciador de Tarefas =====
 Member("Ana") criado
 Member("Bruno") criado
-Nome valido de Ana? sim
 Project("Sistema academico") criado
-Task("Modelar classes") criada
-Task("Implementar build CMake") criada
-ChecklistItem("Criar atributos privados") criado
-ChecklistItem("Criar getters const") criado
-ChecklistItem("Escrever CMakeLists.txt") criado
+Task("Modelar hierarquia de classes") criada
+DevelopmentTask("Modelar hierarquia de classes") criada
+Task("Planejamento da sprint") criada
+MeetingTask("Planejamento da sprint") criada
+ChecklistItem("Criar base abstrata") criado
+ChecklistItem("Criar derivadas concretas") criado
+ChecklistItem("Definir pauta da sprint") criado
 
-===== Relatorio dentro do bloco =====
+----- Relatorio do projeto -----
 Projeto #101 - Sistema academico
 Membros agregados: 2
 Tarefas compostas: 2
-Horas totais: 6
+Horas totais: 5
 Progresso medio: 100.0%
   - Member #1 - Ana | tarefas concluidas: 1
   - Member #2 - Bruno | tarefas concluidas: 1
-  - Task #1 - Modelar classes | horas: 4 | progresso: 100.0% | status: finalizada
-  - Task #2 - Implementar build CMake | horas: 2 | progresso: 100.0% | status: finalizada
-===== Saindo do bloco do projeto =====
+  - Task #1 - Modelar hierarquia de classes | horas: 4 | progresso: 100.0% | status: finalizada | tipo: desenvolvimento (C++, complexidade 3)
+  - Task #2 - Planejamento da sprint | horas: 1 | progresso: 100.0% | status: finalizada
+Tarefa mais prioritaria: Modelar hierarquia de classes (12.0)
+
+----- Encerrando o projeto -----
 ~Project("Sistema academico") destruido
-~Task("Modelar classes") destruida
-~ChecklistItem("Criar atributos privados") destruido
-~ChecklistItem("Criar getters const") destruido
-~Task("Implementar build CMake") destruida
-~ChecklistItem("Escrever CMakeLists.txt") destruido
-===== Fora do bloco do projeto =====
-Agregado ainda existe: Member #1 - Ana | tarefas concluidas: 1
-Agregado ainda existe: Member #2 - Bruno | tarefas concluidas: 1
-===== Fim da demonstracao =====
+~DevelopmentTask("Modelar hierarquia de classes") destruida
+~Task("Modelar hierarquia de classes") destruida
+~ChecklistItem("Criar base abstrata") destruido
+~ChecklistItem("Criar derivadas concretas") destruido
+~MeetingTask("Planejamento da sprint") destruida
+~Task("Planejamento da sprint") destruida
+~ChecklistItem("Definir pauta da sprint") destruido
+
+----- Tarefa avulsa registrada e cancelada -----
+Task("Retrospectiva") criada
+MeetingTask("Retrospectiva") criada
+Task #90 - Retrospectiva | horas: 1 | progresso: 0.0% | status: aberta
+~MeetingTask("Retrospectiva") destruida
+~Task("Retrospectiva") destruida
+
+----- Backlog geral de tarefas -----
+Task("Implementar polimorfismo") criada
+DevelopmentTask("Implementar polimorfismo") criada
+Task("Escrever testes Catch2") criada
+DevelopmentTask("Escrever testes Catch2") criada
+Task("Revisao de codigo") criada
+MeetingTask("Revisao de codigo") criada
+Task #10 - Implementar polimorfismo | horas: 6 | progresso: 0.0% | status: aberta | tipo: desenvolvimento (C++, complexidade 4)
+  prioridade: 24
+Task #11 - Escrever testes Catch2 | horas: 3 | progresso: 0.0% | status: aberta | tipo: desenvolvimento (C++, complexidade 2)
+  prioridade: 6
+Task #12 - Revisao de codigo | horas: 2 | progresso: 0.0% | status: aberta
+  prioridade: 3
+Tarefa mais urgente do backlog: Implementar polimorfismo (24)
+
+----- Relatorio individual de tarefa -----
+Task("Documentar o gerenciador") criada
+DevelopmentTask("Documentar o gerenciador") criada
+Relatorio da tarefa de desenvolvimento #20 - Documentar o gerenciador
+  linguagem: Markdown
+  complexidade: 1
+  horas estimadas: 2
+  progresso: 0.0%
+  prioridade: 2.0
+~DevelopmentTask("Documentar o gerenciador") destruida
+~Task("Documentar o gerenciador") destruida
+
+----- Limpando o backlog -----
+~DevelopmentTask("Implementar polimorfismo") destruida
+~Task("Implementar polimorfismo") destruida
+~DevelopmentTask("Escrever testes Catch2") destruida
+~Task("Escrever testes Catch2") destruida
+~MeetingTask("Revisao de codigo") destruida
+~Task("Revisao de codigo") destruida
+
+----- Resumo da equipe -----
+Member #1 - Ana | tarefas concluidas: 1
+Member #2 - Bruno | tarefas concluidas: 1
+
+===== Encerrando o gerenciador =====
 ~Member("Bruno") destruido
 ~Member("Ana") destruido
