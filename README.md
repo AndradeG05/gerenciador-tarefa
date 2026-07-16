@@ -1,4 +1,4 @@
-# Gerenciador de Tarefas — POO 2026.1
+# Gerenciador de Tarefas  POO 2026.1
 
 Sistema de gerenciamento de projetos e tarefas em C++17, desenvolvido para a disciplina de Programação Orientada a Objetos (UFPB — Centro de Informática).
 
