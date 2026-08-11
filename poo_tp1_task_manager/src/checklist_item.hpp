@@ -3,14 +3,14 @@
 
 #include <string>
 
-class ChecklistItem {
+class checklist_item {
 private:
     std::string description_;
     bool done_;
 
 public:
-    explicit ChecklistItem(std::string description);
-    ~ChecklistItem();
+    explicit checklist_item(std::string description, bool done = false);
+    ~checklist_item();
 
     const std::string& get_description() const;
     bool get_done() const;

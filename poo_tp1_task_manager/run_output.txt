@@ -1,83 +1,44 @@
-===== Gerenciador de Tarefas =====
-Member("Ana") criado
-Member("Bruno") criado
-Project("Sistema academico") criado
-Task("Modelar hierarquia de classes") criada
-DevelopmentTask("Modelar hierarquia de classes") criada
-Task("Planejamento da sprint") criada
-MeetingTask("Planejamento da sprint") criada
-ChecklistItem("Criar base abstrata") criado
-ChecklistItem("Criar derivadas concretas") criado
-ChecklistItem("Definir pauta da sprint") criado
+Saida representativa verificada em 11/08/2026.
+Os logs repetitivos de construcao e destruicao foram omitidos neste registro.
 
------ Relatorio do projeto -----
+===== TP3 - demonstracao completa =====
+
+===== Relatorio do dominio =====
 Projeto #101 - Sistema academico
 Membros agregados: 2
 Tarefas compostas: 2
-Horas totais: 5
-Progresso medio: 100.0%
-  - Member #1 - Ana | tarefas concluidas: 1
-  - Member #2 - Bruno | tarefas concluidas: 1
-  - Task #1 - Modelar hierarquia de classes | horas: 4 | progresso: 100.0% | status: finalizada | tipo: desenvolvimento (C++, complexidade 3)
-  - Task #2 - Planejamento da sprint | horas: 1 | progresso: 100.0% | status: finalizada
-Tarefa mais prioritaria: Modelar hierarquia de classes (12.0)
+Horas totais: 7
+Progresso medio: 50.0%
+Tarefa mais prioritaria: Implementar recursos do TP3 (24.0)
 
------ Encerrando o projeto -----
-~Project("Sistema academico") destruido
-~DevelopmentTask("Modelar hierarquia de classes") destruida
-~Task("Modelar hierarquia de classes") destruida
-~ChecklistItem("Criar base abstrata") destruido
-~ChecklistItem("Criar derivadas concretas") destruido
-~MeetingTask("Planejamento da sprint") destruida
-~Task("Planejamento da sprint") destruida
-~ChecklistItem("Definir pauta da sprint") destruido
+===== Q1: template, concept e CRTP =====
+Registros de member: 2
+Registros de task: 2
+Busca do member 1: Ana
+development_task vivas: 1
+meeting_task vivas: 1
+Tarefas abertas pelo pipeline de ranges:
+  - Revisar entrega
 
------ Tarefa avulsa registrada e cancelada -----
-Task("Retrospectiva") criada
-MeetingTask("Retrospectiva") criada
-Task #90 - Retrospectiva | horas: 1 | progresso: 0.0% | status: aberta
-~MeetingTask("Retrospectiva") destruida
-~Task("Retrospectiva") destruida
+===== Q2: excecoes, optional e variant =====
+Excecao capturada pela base: tarefa invalida: titulo vazio
+optional encontrado: Implementar recursos do TP3
+optional ausente: std::nullopt
+Mensagem de carregamento: nenhum estado salvo na memoria
+Estado carregado: Sistema academico | tarefas: 2
 
------ Backlog geral de tarefas -----
-Task("Implementar polimorfismo") criada
-DevelopmentTask("Implementar polimorfismo") criada
-Task("Escrever testes Catch2") criada
-DevelopmentTask("Escrever testes Catch2") criada
-Task("Revisao de codigo") criada
-MeetingTask("Revisao de codigo") criada
-Task #10 - Implementar polimorfismo | horas: 6 | progresso: 0.0% | status: aberta | tipo: desenvolvimento (C++, complexidade 4)
-  prioridade: 24
-Task #11 - Escrever testes Catch2 | horas: 3 | progresso: 0.0% | status: aberta | tipo: desenvolvimento (C++, complexidade 2)
-  prioridade: 6
-Task #12 - Revisao de codigo | horas: 2 | progresso: 0.0% | status: aberta
-  prioridade: 3
-Tarefa mais urgente do backlog: Implementar polimorfismo (24)
+===== Q3: STL e concorrencia =====
+Horas totais com accumulate: 7
+Tarefas com prioridade acima de 10: 1
+Ordem por prioridade com sort:
+  - Implementar recursos do TP3: 24
+  - Revisar entrega: 10
+Resultado paralelo igual ao serial: sim
 
------ Relatorio individual de tarefa -----
-Task("Documentar o gerenciador") criada
-DevelopmentTask("Documentar o gerenciador") criada
-Relatorio da tarefa de desenvolvimento #20 - Documentar o gerenciador
-  linguagem: Markdown
-  complexidade: 1
-  horas estimadas: 2
-  progresso: 0.0%
-  prioridade: 2.0
-~DevelopmentTask("Documentar o gerenciador") destruida
-~Task("Documentar o gerenciador") destruida
+===== Q4: JSON e DIP =====
+Estado carregado: Sistema academico | tarefas: 2
+Round-trip campo a campo: igual
+Estado carregado: Sistema academico | tarefas: 2
+DIP em memoria: nenhum arquivo adicional necessario
 
------ Limpando o backlog -----
-~DevelopmentTask("Implementar polimorfismo") destruida
-~Task("Implementar polimorfismo") destruida
-~DevelopmentTask("Escrever testes Catch2") destruida
-~Task("Escrever testes Catch2") destruida
-~MeetingTask("Revisao de codigo") destruida
-~Task("Revisao de codigo") destruida
-
------ Resumo da equipe -----
-Member #1 - Ana | tarefas concluidas: 1
-Member #2 - Bruno | tarefas concluidas: 1
-
-===== Encerrando o gerenciador =====
-~Member("Bruno") destruido
-~Member("Ana") destruido
+===== Fim da demonstracao =====

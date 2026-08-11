@@ -1,0 +1,54 @@
+name: tp3-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S poo_tp1_task_manager -B build -DCMAKE_BUILD_TYPE=Debug
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  address-sanitizer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure ASan e UBSan
+        run: cmake -S poo_tp1_task_manager -B build_asan -DCMAKE_BUILD_TYPE=Debug -DENABLE_ASAN=ON
+      - name: Build
+        run: cmake --build build_asan --parallel 2
+      - name: Test
+        run: ctest --test-dir build_asan --output-on-failure
+      - name: Execute
+        run: ./build_asan/task_manager
+
+  thread-sanitizer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure TSan
+        run: cmake -S poo_tp1_task_manager -B build_tsan -DCMAKE_BUILD_TYPE=Debug -DENABLE_TSAN=ON
+      - name: Build
+        run: cmake --build build_tsan --parallel 2
+      - name: Test
+        run: ctest --test-dir build_tsan --output-on-failure
+      - name: Execute
+        run: ./build_tsan/task_manager
+
+  qt-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt6
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev
+      - name: Configure Qt
+        run: cmake -S poo_tp1_task_manager -B build_gui -DCMAKE_BUILD_TYPE=Debug -DBUILD_GUI=ON
+      - name: Build GUI
+        run: cmake --build build_gui --target gui --parallel 2

@@ -6,6 +6,6 @@
 #include <memory>
 #include <vector>
 
-const Task* find_highest_priority(const std::vector<std::unique_ptr<Task>>& tasks);
+const task* find_highest_priority(const std::vector<std::unique_ptr<task>>& tasks);
 
 #endif

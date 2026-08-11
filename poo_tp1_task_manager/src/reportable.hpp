@@ -3,10 +3,10 @@
 
 #include <string>
 
-class Reportable {
+class reportable {
 public:
     virtual std::string format_report() const = 0;
-    virtual ~Reportable() = default;
+    virtual ~reportable() = default;
 };
 
 #endif

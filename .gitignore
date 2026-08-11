@@ -1,0 +1,15 @@
+# Builds locais
+poo_tp1_task_manager/build/
+poo_tp1_task_manager/build_*/
+
+# Estado gerado pela demonstracao
+poo_tp1_task_manager/estado.json
+
+# Arquivos do editor e do sistema
+.vscode/
+.idea/
+*.user
+Thumbs.db
+
+# Temporarios de verificacao
+tmp/
